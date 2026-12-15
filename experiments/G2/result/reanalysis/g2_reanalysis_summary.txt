@@ -1,0 +1,8 @@
+runs_compared=24 skipped=0
+strict_valid_count=24 / 24
+strict_n_field_segments total=256 mean=10.7
+strict_w_bias mean=-0.0559 m/s
+strict_w_rmse mean=0.1373 m/s
+FW_SOAR_V_ENT sources: {'not_in_ulog': 24}
+runs_with_fewer_field_segments=0
+max_abs_delta_w_bias=0.0000 m/s

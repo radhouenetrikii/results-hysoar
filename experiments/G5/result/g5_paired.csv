@@ -1,0 +1,28 @@
+fault,metric,median_diff_A3_minus_A1,ci_lo,ci_hi,n_pos,n,note
+F1,t_detect,0.940,0.928,0.996,5,5,bootstrap_median_ci_paired_valid_only
+F1,t_detect_last,0.940,0.928,0.996,5,5,bootstrap_median_ci_paired_valid_only
+F1,t_thrust,1.008,0.980,1.060,5,5,bootstrap_median_ci_paired_valid_only
+F1,vmin_during,1.667,1.510,1.886,5,5,bootstrap_median_ci_paired_valid_only
+F1,vmin_obs60,3.910,3.412,4.433,5,5,bootstrap_median_ci_paired_valid_only
+F1,vmin_fault,1.667,1.511,1.885,5,5,bootstrap_median_ci_paired_valid_only
+F1,alt_loss_obs60,18.291,16.485,18.410,5,5,bootstrap_median_ci_paired_valid_only
+F1,roll_max_obs60,21.760,21.150,22.150,5,5,bootstrap_median_ci_paired_valid_only
+F1,continuity_mcnemar_exact_p,1.000,,,discordant A3-only=0 A1-only=0,5,exact_mcnemar_on_discordant_pairs
+F2,t_detect,0.976,0.928,6.476,5,5,bootstrap_median_ci_paired_valid_only
+F2,t_detect_last,0.976,0.928,6.476,5,5,bootstrap_median_ci_paired_valid_only
+F2,t_thrust,1.064,1.004,1.072,5,5,bootstrap_median_ci_paired_valid_only
+F2,vmin_during,0.472,0.083,0.994,5,5,bootstrap_median_ci_paired_valid_only
+F2,vmin_obs60,3.766,3.585,3.997,5,5,bootstrap_median_ci_paired_valid_only
+F2,vmin_fault,0.472,0.082,0.994,5,5,bootstrap_median_ci_paired_valid_only
+F2,alt_loss_obs60,19.102,17.828,25.035,5,5,bootstrap_median_ci_paired_valid_only
+F2,roll_max_obs60,21.110,20.770,22.210,5,5,bootstrap_median_ci_paired_valid_only
+F2,continuity_mcnemar_exact_p,1.000,,,discordant A3-only=0 A1-only=0,5,exact_mcnemar_on_discordant_pairs
+F3,t_detect,0.976,0.944,1.008,5,5,bootstrap_median_ci_paired_valid_only
+F3,t_detect_last,0.976,0.944,1.008,5,5,bootstrap_median_ci_paired_valid_only
+F3,t_thrust,1.068,0.948,1.156,5,5,bootstrap_median_ci_paired_valid_only
+F3,vmin_during,1.627,1.496,1.944,5,5,bootstrap_median_ci_paired_valid_only
+F3,vmin_obs60,1.627,1.496,1.944,5,5,bootstrap_median_ci_paired_valid_only
+F3,vmin_fault,1.627,1.496,1.944,5,5,bootstrap_median_ci_paired_valid_only
+F3,alt_loss_obs60,-0.084,-0.249,0.245,2,5,bootstrap_median_ci_paired_valid_only
+F3,roll_max_obs60,13.740,13.520,13.910,5,5,bootstrap_median_ci_paired_valid_only
+F3,continuity_mcnemar_exact_p,0.062,,,discordant A3-only=5 A1-only=0,5,exact_mcnemar_on_discordant_pairs

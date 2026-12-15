@@ -1,0 +1,2 @@
+OFFICIAL
+blocked_cells=0

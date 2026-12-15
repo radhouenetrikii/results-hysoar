@@ -1,0 +1,105 @@
+frozen: true
+frozen_utc: '2026-10-21T17:36:17+00:00'
+px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+autosoaring_app_commit: 3082e8bec5377f044bac944a90aef1afa253165e
+
+paths:
+  px4_root: /home/radhouene/Pictures/PX4-Autopilot
+  autosoaring_app: /home/radhouene/autosoaring_app
+  companion_pkg: /home/radhouene/autosoaring_app/src/autosoaring_pkg
+  experiments: /home/radhouene/Documents/results_vf/experiments/G8
+  thermal_maps: /home/radhouene/Documents/results_vf/experiments/G8/thermal_maps
+
+mission:
+  plan: /home/radhouene/autosoaring_app/src/autosoaring_pkg/config/area2.plan
+  geofence_plan: /home/radhouene/autosoaring_app/src/autosoaring_pkg/config/area2.plan
+  mission_altitude_m: 350
+  floor_m: 100
+  ceiling_m: 700
+  loiter_radius_m: 40.0
+  stop_at_penultimate_seq: 168
+  capture_radius_m: 120
+
+
+
+thermal_generator:
+  num_thermals_min: 3
+  num_thermals_max: 8
+  min_distance_between_thermals: 200.0
+  min_distance_to_dead_m: 120.0
+  zi_fixed_m: 1250.0
+  zi_range: [1250.0, 1250.0]
+  w_star_range: [2.0, 5.0]
+  lifecycle_enabled: true
+  lifespan_range: [600.0, 1200.0]
+  respawn: true
+  timeline_horizon_s: 2400.0
+  seeds:
+    - 801
+    - 802
+    - 803
+    - 804
+    - 805
+    - 806
+    - 807
+    - 808
+    - 809
+    - 810
+
+architecture:
+  name: HySoar
+  companion_launch: autosoaring_pkg
+  nodes:
+    - thermal_mapping_node
+    - thermal_generator_node
+    - thermal_detection_node
+    - battery_manager_node
+  fault_injection: none
+
+continuity:
+  require_mission_completed: true
+  forbid_seq_regression: true
+  allow_floor_recovery: true
+  allow_ceiling_glide: true
+  max_unexpected_failsafes: 0
+
+campaign:
+  n_counted: 10
+  pilots: [P1]
+  order:
+    - {rep: 1, seed: 801}
+    - {rep: 2, seed: 802}
+    - {rep: 3, seed: 803}
+    - {rep: 4, seed: 804}
+    - {rep: 5, seed: 805}
+    - {rep: 6, seed: 806}
+    - {rep: 7, seed: 807}
+    - {rep: 8, seed: 808}
+    - {rep: 9, seed: 809}
+    - {rep: 10, seed: 810}
+
+operator_params:
+  FW_AIRSPD_STALL: 8.0
+  FW_AIRSPD_MIN: 10.0
+  FW_AIRSPD_TRIM: 15.0
+  FW_AIRSPD_MAX: 20.0
+  FW_SOAR_V_MARG: 1.10
+  FW_SOAR_V_FAIL: 0.70
+  FW_SOAR_V_ENT: 0.0
+  FW_GLIDE_AIRSPD: 12.0
+  FW_GLIDE_RAMP_T: 2.0
+  FW_THERMAL_BANK: 30.0
+  FW_ALT_HYST: 20.0
+
+px4_env_params:
+  MIS_TKO_LAND_REQ: 0
+  NAV_DLL_ACT: 0
+  COM_OBL_RC_ACT: 5
+  FD_ESCS_EN: 0
+  MIS_TAKEOFF_ALT: 500.0
+  NAV_FW_ALT_RAD: 1000.0
+  NAV_LOITER_RAD: 40.0
+  RWTO_ROT_AIRSPD: 18.0
+
+safety:
+  refuse_if_sitl_busy: true

@@ -1,0 +1,50 @@
+frozen: true
+frozen_utc: "2026-10-17T19:04:45Z"
+px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+px4_tag: g5-sitl-frozen-20261017
+autosoaring_commit: f7bc8673ab88f1e1040bd66162f49e9ef2d9ff9a
+
+campaign:
+  sitl_runs: 30
+  triplets: 5
+  architectures: [A1, A2]
+  faults: [F1, F2, F3]
+  seeds: {1: 5101, 2: 5102, 3: 5103, 4: 5104, 5: 5105}
+  experiment_id_pattern: "G5_SITL_{ARCH}_{FAULT}_RUN_T{TRIPLET:02d}"
+
+pilot_references:
+  A1_F1: G5_SITL_A1_F1_PILOT_20261017T181954Z
+  A1_F2: G5_SITL_A1_F2_PILOT_20261017T182546Z
+  A1_F3: G5_SITL_A1_F3_PILOT_20261017T183115Z
+  A2_F1: G5_SITL_A2_F1_PILOT_20261017T183520Z
+  A2_F2: G5_SITL_A2_F2_PILOT_20261017T184033Z
+  A2_F3: G5_SITL_A2_F3_PILOT_20261017T184552Z
+
+
+mission:
+  plan: /home/radhouene/Documents/results_vf/waypoints.plan
+  survey_altitude_m: 500
+  fw_alt_max_m: 700
+  fw_alt_min_m: 100
+  glide_window_m: [500, 520]
+  fault_altitude_window_m: [400, 520]
+  prefault_glide_s: 30
+  require_glide_admission: true
+  observation_s: 60
+  stop_at_penultimate_seq: 26
+
+companion_stop:
+  capture_radius_m: 120
+
+recovery_metrics:
+  thrust_threshold: 0.05
+  thrust_hold_s: 0.5
+  post_fault_window_s: 60
+  v_min_floor_m_s: 11.0
+  roll_abs_max_deg: 55.0
+  pitch_abs_max_deg: 20.0
+
+failsafe_read_at_fault:
+  com_of_loss_t_s: 1.0
+  com_obl_rc_act: 5
+  hysoar_watchdog_s: 2.0

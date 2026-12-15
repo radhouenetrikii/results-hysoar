@@ -1,0 +1,126 @@
+frozen: true
+frozen_utc: "2026-10-20T04:46:00Z"
+px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+
+pilot_references:
+  glide_R0: G4_SITL_GLIDE_R0_PILOT_20261019T023333Z
+  thermal_weak_R1: G4_SITL_THERMAL_R1_PILOT_20261019T024551Z
+  exit_turn_R2: G4_SITL_EXIT_R2_PILOT_20261019T030216Z
+firmware_identity:
+  px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+  px4_src_diff_sha256: 897eedf59750f483d801504c965e2b9c517d13e5da9476a760e4d677d3b15ae6
+  px4_binary_sha256: eeab481ccc83fb2096d7e763ae8e74e2a57019b83107e32e7b7193ad01b643aa
+  px4_working_tree_diff_sha256: 35517885a7d2c6e3b1f3f54ff78a4e99605f84f4dec3826f369ff1bebfef888d
+  px4_binary_mtime_utc: "2026-10-18T22:51:11+00:00"
+  has_fw_soar_v_ent: true
+
+
+mission:
+  plan: /home/radhouene/Documents/results_vf/waypoints1.plan
+  survey_altitude_m: 500
+  floor_m: 100
+  ceiling_m: 700
+  entry_mission_seq: 3
+  stop_at_penultimate_seq: 66
+  capture_radius_m: 120
+  waypoints_after_recovery: 2
+  post_recovery_s: 30
+
+states:
+  glide:
+    tag: GLIDE
+    label_fr: plané rectiligne
+    requested_modes: [1]
+    airspeed_m_s: 12.0
+  thermal_weak:
+    tag: THERMAL
+    label_fr: loiter en plané
+    requested_modes: [3]
+    loiter_radius_m: 40.0
+    thermal_field: none
+  exit_turn:
+    tag: EXIT
+    label_fr: récupération après transition thermique vers plané
+    requested_modes: [3, 1]
+    loiter_radius_m: 40.0
+    exit_altitude_m: 140.0
+    airspeed_m_s: 12.0
+    turn_at_floor: measured_roll
+
+ramps:
+  R0: 0.0
+  R1: 1.0
+  R2: 2.0
+
+params:
+  RWTO_ROT_AIRSPD: 18.0
+  FW_AIRSPD_STALL: 8.0
+  FW_AIRSPD_MIN: 10.0
+  FW_AIRSPD_MAX: 20.0
+  FW_AIRSPD_TRIM: 15.0
+  FW_SOAR_V_MARG: 1.10
+  FW_SOAR_V_FAIL: 0.7
+  FW_SOAR_V_ENT: 0.0
+  FW_THERMAL_BANK: 40.0
+  FW_R_LIM: 50.0
+  FW_ALT_HYST: 5.0
+  FW_GLIDE_AIRSPD: 12.0
+
+recovery_metrics:
+  thrust_threshold: 0.05
+  thrust_hold_s: 0.5
+  window_s: 10.0
+  max_sample_gap_s: 0.25
+
+campaign:
+  sitl_runs: 45
+  repetitions: 5
+  atmosphere: none
+  seeds_apply_to: campaign_order_only
+  seeds: {1: 4101, 2: 4102, 3: 4103, 4: 4104, 5: 4105}
+  order:
+    - {rep: 1, seed: 4101, state: thermal_weak, ramp: R0}
+    - {rep: 1, seed: 4101, state: thermal_weak, ramp: R2}
+    - {rep: 1, seed: 4101, state: thermal_weak, ramp: R1}
+    - {rep: 1, seed: 4101, state: exit_turn, ramp: R0}
+    - {rep: 1, seed: 4101, state: glide, ramp: R0}
+    - {rep: 1, seed: 4101, state: exit_turn, ramp: R1}
+    - {rep: 1, seed: 4101, state: glide, ramp: R1}
+    - {rep: 1, seed: 4101, state: glide, ramp: R2}
+    - {rep: 1, seed: 4101, state: exit_turn, ramp: R2}
+    - {rep: 2, seed: 4102, state: glide, ramp: R1}
+    - {rep: 2, seed: 4102, state: thermal_weak, ramp: R0}
+    - {rep: 2, seed: 4102, state: glide, ramp: R0}
+    - {rep: 2, seed: 4102, state: thermal_weak, ramp: R1}
+    - {rep: 2, seed: 4102, state: thermal_weak, ramp: R2}
+    - {rep: 2, seed: 4102, state: exit_turn, ramp: R1}
+    - {rep: 2, seed: 4102, state: exit_turn, ramp: R0}
+    - {rep: 2, seed: 4102, state: glide, ramp: R2}
+    - {rep: 2, seed: 4102, state: exit_turn, ramp: R2}
+    - {rep: 3, seed: 4103, state: thermal_weak, ramp: R1}
+    - {rep: 3, seed: 4103, state: exit_turn, ramp: R2}
+    - {rep: 3, seed: 4103, state: exit_turn, ramp: R0}
+    - {rep: 3, seed: 4103, state: glide, ramp: R0}
+    - {rep: 3, seed: 4103, state: thermal_weak, ramp: R0}
+    - {rep: 3, seed: 4103, state: glide, ramp: R1}
+    - {rep: 3, seed: 4103, state: thermal_weak, ramp: R2}
+    - {rep: 3, seed: 4103, state: glide, ramp: R2}
+    - {rep: 3, seed: 4103, state: exit_turn, ramp: R1}
+    - {rep: 4, seed: 4104, state: thermal_weak, ramp: R0}
+    - {rep: 4, seed: 4104, state: glide, ramp: R0}
+    - {rep: 4, seed: 4104, state: glide, ramp: R2}
+    - {rep: 4, seed: 4104, state: exit_turn, ramp: R2}
+    - {rep: 4, seed: 4104, state: exit_turn, ramp: R0}
+    - {rep: 4, seed: 4104, state: thermal_weak, ramp: R2}
+    - {rep: 4, seed: 4104, state: thermal_weak, ramp: R1}
+    - {rep: 4, seed: 4104, state: exit_turn, ramp: R1}
+    - {rep: 4, seed: 4104, state: glide, ramp: R1}
+    - {rep: 5, seed: 4105, state: thermal_weak, ramp: R1}
+    - {rep: 5, seed: 4105, state: glide, ramp: R0}
+    - {rep: 5, seed: 4105, state: thermal_weak, ramp: R0}
+    - {rep: 5, seed: 4105, state: exit_turn, ramp: R0}
+    - {rep: 5, seed: 4105, state: glide, ramp: R2}
+    - {rep: 5, seed: 4105, state: thermal_weak, ramp: R2}
+    - {rep: 5, seed: 4105, state: exit_turn, ramp: R1}
+    - {rep: 5, seed: 4105, state: glide, ramp: R1}
+    - {rep: 5, seed: 4105, state: exit_turn, ramp: R2}

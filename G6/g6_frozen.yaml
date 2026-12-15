@@ -1,0 +1,90 @@
+frozen: false
+frozen_utc: null
+px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+
+campaign:
+  architectures: [A1, A2]
+  repetitions: 10
+  pilots: [A2, A1]
+  require_rapl: true
+
+mission:
+  home_lat: 47.397971057728974
+  home_lon: 8.546163739800146
+  takeoff_north_m: 300.0
+  takeoff_alt_m: 100.0
+  cruise_speed_m_s: 15.0
+  cruise_alt_m: 700.0
+  circuit_en_m: [[500.0, 2200.0], [-500.0, 2200.0], [-500.0, 200.0], [500.0, 200.0]]
+  do_jump_repeat: 100
+  glide_start_alt_m: 695.0
+  glide_end_alt_m: 200.0
+  thermal_end_alt_m: 700.0
+  glide_timeout_s: 1500.0
+  thermal_timeout_s: 1500.0
+  climb_timeout_s: 900.0
+  run_timeout_s: 4200.0
+
+thermal:
+  model: allen_gazebo_liftdrag_advanced
+  zi_m: 1200.0
+  wi_m_s: 4.5
+  lifetime_s: 1000000.0
+  publish_period_s: 1.0
+
+control:
+  glide_airspeed_m_s: 12.0
+  thermal_airspeed_m_s: 13.0
+  thermal_radius_m: 40.0
+  thermal_bank_deg: 35.0
+  thermal_clockwise: true
+  a1_setpoint_hz: 20.0
+  a2_control_hz: 2.0
+
+params:
+  FW_ALT_MIN: 50.0
+  FW_ALT_MAX: 1200.0
+  FW_ALT_HYST: 20.0
+  NAV_FW_ALT_RAD: 1000.0
+  RWTO_ROT_AIRSPD: 18.0
+  FW_AIRSPD_STALL: 8.0
+  FW_AIRSPD_MIN: 10.0
+  FW_AIRSPD_MAX: 20.0
+  FW_AIRSPD_TRIM: 15.0
+  FW_GLIDE_AIRSPD: 12.0
+  FW_THERMAL_BANK: 45.0
+  FW_SOAR_V_MARG: 1.10
+  FW_SOAR_V_ENT: 0.0
+  COM_OF_LOSS_T: 1.0
+  MIS_TKO_LAND_REQ: 0
+  NAV_DLL_ACT: 0
+
+measurement:
+  sample_hz: 1.0
+  rapl_package: /sys/class/powercap/intel-rapl:0
+  rapl_core: /sys/class/powercap/intel-rapl:0:0
+  companion_side:
+    A1: [a1_companion, mavsdk_server]
+    A2: [a2_companion, mavsdk_server, xrce_agent]
+  autopilot: [px4]
+  context: [gz_sim, g6_runner]
+
+host:
+  companion_cpus: [10, 11]
+  sim_cpus: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+  harness_cpus: [12, 13, 14, 15]
+  companion_freq_khz: 2400000
+  perf_events: [task-clock, "instructions:u", "instructions:k", "cycles:u", "cycles:k"]
+  perf_keys: [a1_companion, a2_companion, mavsdk_server, xrce_agent, px4]
+  require_prepared: true
+  dds_profile: minimal
+  max_foreign_share: 0.10
+
+analysis:
+  bootstrap_resamples: 10000
+  bootstrap_seed: 6
+  equivalence_margin_pct_core: null
+
+paths:
+  experiments: /home/radhouene/Documents/results_vf/experiments/G6
+  px4_root: /home/radhouene/Pictures/PX4-Autopilot

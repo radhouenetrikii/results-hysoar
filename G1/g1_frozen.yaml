@@ -1,0 +1,124 @@
+frozen: true
+frozen_utc: "2026-10-13T19:39:00Z"
+px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+
+pilot_references:
+  R2: G1_SITL_R2_PILOT_20261013T191332Z
+
+mission:
+  plan: /home/radhouene/Documents/results_vf/G1/g1_straight.plan
+  mission_altitude_m: 800
+  floor_m: 100
+  ceiling_m: 1000
+  start_altitude_m: 790
+  powered_settle_s: 20.0
+  trim_band_m_s: 1.5
+  climb_timeout_s: 600
+  landing_start_seq: 20
+  stop_at_penultimate_seq: 21
+  capture_radius_m: 120
+
+low_speed:
+  steps:
+    - {name: glide_12,   airspeed_m_s: 12.0, hold_s: 30.0}
+    - {name: glide_9,    airspeed_m_s: 9.0,  hold_s: 30.0}
+    - {name: glide_8,    airspeed_m_s: 8.0,  hold_s: 30.0}
+    - {name: near_stall, airspeed_m_s: 7.0,  hold_s: 30.0}
+  analysis_window_s: 20.0
+  abort:
+    eas_below_m_s: 8.0
+    eas_below_hold_s: 1.5
+    roll_abs_max_deg: 35.0
+    pitch_min_deg: -25.0
+    pitch_max_deg: 25.0
+    sink_max_m_s: 6.0
+    altitude_min_m: 550.0
+
+standard_condition:
+  altitude_min_m: 790
+  hold_s: 10.0
+  timeout_s: 240.0
+
+ramp_event:
+  airspeed_m_s: 9.0
+  stable_s: 20.0
+  timeout_s: 90.0
+  bands:
+    eas_abs_err_max_m_s: 0.8
+    roll_abs_max_deg: 5.0
+    altitude_m: [700.0, 820.0]
+    pitch_mean_deg: [-12.0, 2.0]
+    pitch_std_max_deg: 1.5
+    sink_mean_m_s: [0.0, 3.0]
+    tail_s: 5.0
+  post_exit_s: 30.0
+  continuity_timeout_s: 180.0
+
+ramps:
+  R0: 0.0
+  R1: 0.5
+  R2: 2.0
+  R3: 3.0
+
+params:
+  RWTO_ROT_AIRSPD: 18.0
+  FW_AIRSPD_STALL: 8.0
+  FW_AIRSPD_MIN: 10.0
+  FW_AIRSPD_MAX: 20.0
+  FW_AIRSPD_TRIM: 15.0
+  FW_SOAR_V_MARG: 1.10
+  FW_SOAR_V_FAIL: 0.7
+  FW_THERMAL_BANK: 40.0
+  FW_R_LIM: 50.0
+  FW_ALT_HYST: 5.0
+  FW_GLIDE_AIRSPD: 12.0
+
+recovery_criteria:
+  thrust_threshold: 0.05
+  thrust_hold_s: 0.5
+  thrust_deadline_s: 5.0
+  speed_recovered_m_s: 10.0
+  speed_deadline_s: 20.0
+  control_window_s: 30.0
+  roll_abs_max_deg: 45.0
+  pitch_range_deg: [-30.0, 30.0]
+  durable_stall_m_s: 8.0
+  durable_stall_s: 2.0
+  saturation_abs: 0.98
+  saturation_s: 2.0
+  auto_mission_deadline_s: 10.0
+  nav_waypoints_after: 1
+
+ramp_metrics:
+  window_s: 30.0
+  pre_exit_s: 2.0
+  settle_eas_err_m_s: 1.0
+  settle_rate_deg_s: 5.0
+  settle_hold_s: 5.0
+
+campaign:
+  sitl_runs: 20
+  repetitions: 5
+  pilots: [R2]
+  seeds: {1: 1101, 2: 1102, 3: 1103, 4: 1104, 5: 1105}
+  order:
+    - {rep: 1, seed: 1101, ramp: R0}
+    - {rep: 1, seed: 1101, ramp: R3}
+    - {rep: 1, seed: 1101, ramp: R1}
+    - {rep: 1, seed: 1101, ramp: R2}
+    - {rep: 2, seed: 1102, ramp: R3}
+    - {rep: 2, seed: 1102, ramp: R1}
+    - {rep: 2, seed: 1102, ramp: R0}
+    - {rep: 2, seed: 1102, ramp: R2}
+    - {rep: 3, seed: 1103, ramp: R0}
+    - {rep: 3, seed: 1103, ramp: R1}
+    - {rep: 3, seed: 1103, ramp: R2}
+    - {rep: 3, seed: 1103, ramp: R3}
+    - {rep: 4, seed: 1104, ramp: R0}
+    - {rep: 4, seed: 1104, ramp: R3}
+    - {rep: 4, seed: 1104, ramp: R1}
+    - {rep: 4, seed: 1104, ramp: R2}
+    - {rep: 5, seed: 1105, ramp: R2}
+    - {rep: 5, seed: 1105, ramp: R1}
+    - {rep: 5, seed: 1105, ramp: R3}
+    - {rep: 5, seed: 1105, ramp: R0}

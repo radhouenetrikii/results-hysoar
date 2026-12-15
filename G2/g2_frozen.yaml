@@ -1,0 +1,135 @@
+frozen: true
+frozen_utc: 2026-10-25T00:36:00+00:00
+firmware_identity_required: true
+px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+
+firmware_identity:
+  px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+  has_fw_soar_v_ent: true
+  require_clean_px4_tree: false
+  px4_binary_sha256: ac17c669180cbfa12dc0635e1839f3bf1dcf0e5206f32006fde772afda26d1b4
+  liftdrag_main_cc_sha256: b497c03aba96b3d899807be3ac179f8b79f58262a38cdda03a61faed35ba5244
+  liftdrag_so_sha256: bdf788168ca8322bf39f1aaf2fd554fa17db8755eca1ad8164c1dc2c882fc4e6
+  gazebo_advanced_plane_sdf_sha256: a10605e4c7d49b47897b69052c0cf4ecf816b7ab9a63067534632b10b05a1f7d
+  allen_model_py_sha256: 024c70fe959adc98abbaf17273772b661b0ed7c0793f8ded182aed9d3bfcb2ae
+  allen_plugin_fn_sha256: 81f29786fdc7318d9b5a73fca39212170b23a394b5c9daf3bc0beff98748b8a8
+
+campaign:
+  id: g2_v2
+  experiments_root: /home/radhouene/Documents/results_vf/experiments/G2/campaign_2026-10-13
+  archive_previous: /home/radhouene/Documents/results_vf/experiments/G2/campaign_2026-10-13
+  sitl_runs: 120
+  repetitions: 10
+  seeds: {1: 2101, 2: 2102, 3: 2103, 4: 2104, 5: 2105, 6: 2106, 7: 2107, 8: 2108, 9: 2109, 10: 2110}
+  order:
+    - {rep: 1, config: T1}
+    - {rep: 1, config: T2}
+    - {rep: 1, config: T3}
+    - {rep: 1, config: T4}
+    - {rep: 1, config: T5}
+    - {rep: 1, config: T6}
+    - {rep: 2, config: T3}
+    - {rep: 2, config: T1}
+    - {rep: 2, config: T5}
+    - {rep: 2, config: T2}
+    - {rep: 2, config: T6}
+    - {rep: 2, config: T4}
+    - {rep: 3, config: T6}
+    - {rep: 3, config: T4}
+    - {rep: 3, config: T2}
+    - {rep: 3, config: T5}
+    - {rep: 3, config: T1}
+    - {rep: 3, config: T3}
+    - {rep: 1, config: B_UNDER_R}
+    - {rep: 1, config: B_EXACT_R}
+    - {rep: 1, config: B_OVER_R}
+    - {rep: 1, config: B_UNDER_V}
+    - {rep: 1, config: B_EXACT_V}
+    - {rep: 1, config: B_OVER_V}
+
+mission:
+  plan: /home/radhouene/Documents/results_vf/waypoints1.plan
+  mission_altitude_m: 350
+  ceiling_m: 1000
+  hyst_m: 20
+  floor_m: 100
+  landing_start_seq: 65
+  stop_at_penultimate_seq: 66
+  entry_trigger_distance_m: 25
+
+thermals:
+  - {id: C1, wi_m_s: 1.0, from_seq: 5,  to_seq: 7,  fraction: 0.50}
+  - {id: C2, wi_m_s: 2.0, from_seq: 20, to_seq: 22, fraction: 0.80}
+  - {id: C3, wi_m_s: 3.0, from_seq: 35, to_seq: 37, fraction: 0.85}
+  - {id: C4, wi_m_s: 4.0, from_seq: 50, to_seq: 52, fraction: 0.80}
+  - {id: C5, wi_m_s: 5.0, from_seq: 60, to_seq: 62, fraction: 0.40}
+
+thermal_model:
+  model: allen_gazebo_liftdrag_advanced
+  zi_m: 1250
+  lifetime_s: 120
+  publish_period_s: 1.0
+
+reference:
+  capture_settle_s: 10
+  baseline_s: 40
+  expiry_settle_s: 5
+
+orbit_zero:
+  settle_s: 10
+  duration_s: 60
+  radius_speed_m_s: 15.0
+  min_entry_eas_m_s: 14.0
+  entry_speed_timeout_s: 90
+
+configs:
+  T1: {tag: T1, eas_m_s: 9.0,  bank_deg: 25.0, radius_factor: 0.70}
+  T2: {tag: T2, eas_m_s: 9.0,  bank_deg: 35.0, radius_factor: 1.00}
+  T3: {tag: T3, eas_m_s: 12.0, bank_deg: 35.0, radius_factor: 0.70}
+  T4: {tag: T4, eas_m_s: 12.0, bank_deg: 45.0, radius_factor: 1.30}
+  T5: {tag: T5, eas_m_s: 15.0, bank_deg: 35.0, radius_factor: 0.70}
+  T6: {tag: T6, eas_m_s: 15.0, bank_deg: 45.0, radius_factor: 1.30}
+  B_UNDER_R: {tag: B_UNDER_R, eas_m_s: 12.0, bank_deg: 35.0, radius_factor: 0.95}
+  B_EXACT_R: {tag: B_EXACT_R, eas_m_s: 12.0, bank_deg: 35.0, radius_factor: 1.00}
+  B_OVER_R:  {tag: B_OVER_R,  eas_m_s: 12.0, bank_deg: 35.0, radius_factor: 1.05}
+  B_UNDER_V: {tag: B_UNDER_V, eas_m_s: 9.20, bank_deg: 35.0, radius_factor: 1.00}
+  B_EXACT_V: {tag: B_EXACT_V, eas_m_s: 9.723, bank_deg: 35.0, radius_factor: 1.00}
+  B_OVER_V:  {tag: B_OVER_V,  eas_m_s: 10.22, bank_deg: 35.0, radius_factor: 1.00}
+
+pilots:
+  clamp: T3
+  exact: B_EXACT_R
+  open: T4
+
+sequence:
+  dds_period_s: 0.5
+  off_motorized_s: 12.0
+  admit_timeout_s: 45.0
+  approach_timeout_s: 600.0
+  finish_timeout_s: 2400.0
+  climb_timeout_s: 900.0
+  orbit_zero_start_alt_tolerance_m: 15.0
+  status_max_age_s: 1.5
+
+params:
+  RWTO_ROT_AIRSPD: 18.0
+  FW_AIRSPD_STALL: 8.0
+  FW_AIRSPD_MIN: 10.0
+  FW_AIRSPD_MAX: 20.0
+  FW_AIRSPD_TRIM: 15.0
+  FW_SOAR_V_MARG: 1.10
+  FW_SOAR_V_FAIL: 0.7
+  FW_SOAR_V_ENT: 0.0
+  FW_THERMAL_BANK: 45.0
+  FW_R_LIM: 50.0
+  FW_GLIDE_AIRSPD: 12.0
+  FW_GLIDE_RAMP_T: 2.0
+
+metrics:
+  thrust_signal: tecs_status.throttle_sp
+  thrust_threshold: 0.05
+  allen_active_threshold_m_s: 0.001
+  max_gap_local_s: 0.25
+  max_gap_global_s: 0.5
+  max_gap_airspeed_s: 0.5
+  min_local_span_ratio: 0.85

@@ -1,0 +1,4 @@
+strength,n,valid,success,ceiling_crossed,held_below_hyst,readmit,motor_off,overshoot_m,overshoot_m_q1,overshoot_m_q3,climb_at_cross_m_s,climb_at_cross_m_s_q1,climb_at_cross_m_s_q3,t_reaction_s,t_reaction_s_q1,t_reaction_s_q3,below_hyst_hold_s,below_hyst_hold_s_q1,below_hyst_hold_s_q3,t_admit_s,t_admit_s_q1,t_admit_s_q3,second_thermal_duration_s,second_thermal_duration_s_q1,second_thermal_duration_s_q3,v_min_m_s,v_min_m_s_q1,v_min_m_s_q3
+weak,10,10,7,10,7,7,7,4.470,1.498,6.415,0.463,0.320,0.740,0.216,0.088,0.304,8.000,8.000,8.000,0.112,0.058,0.382,10.156,10.132,10.181,10.695,10.403,11.416
+mid,10,10,10,10,10,10,10,13.490,11.954,15.366,2.017,1.971,2.083,0.240,0.162,0.296,8.000,8.000,8.000,0.168,0.118,0.291,10.162,10.133,10.181,11.651,11.504,11.792
+strong,10,10,9,10,9,10,10,12.357,12.200,12.465,3.398,3.364,3.471,0.240,0.096,0.304,8.000,8.000,8.000,0.372,0.204,0.412,10.160,10.120,10.188,11.581,11.573,11.627

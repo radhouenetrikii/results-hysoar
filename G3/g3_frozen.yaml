@@ -1,0 +1,107 @@
+frozen: true
+frozen_utc: "2026-10-10T22:00:00Z"
+px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+
+pilot_references: {}
+firmware_identity:
+  px4_commit: 8492a95f2d86730e2866c05df63241b1831713ef
+  px4_src_diff_sha256: 897eedf59750f483d801504c965e2b9c517d13e5da9476a760e4d677d3b15ae6
+  px4_binary_sha256: eeab481ccc83fb2096d7e763ae8e74e2a57019b83107e32e7b7193ad01b643aa
+  px4_working_tree_diff_sha256: 35517885a7d2c6e3b1f3f54ff78a4e99605f84f4dec3826f369ff1bebfef888d
+  px4_binary_mtime_utc: "2026-10-18T22:51:11+00:00"
+  has_fw_soar_v_ent: true
+
+mission:
+  plan: /home/radhouene/Documents/results_vf/waypoints1.plan
+  mission_altitude_m: 350
+  ceiling_m: 600
+  hyst_m: 20
+  floor_m: 100
+  thermal_leg: {from_seq: 5, to_seq: 7, fraction: 0.5}
+  entry_trigger_distance_m: 20
+  landing_start_seq: 65
+  stop_at_penultimate_seq: 66
+
+thermal:
+  model: allen_gazebo_liftdrag_advanced
+  zi_m: 2500
+  lifetime_s: 7200
+  publish_period_s: 1.0
+
+strengths:
+  weak:   {tag: WEAK,   wi_m_s: 2.0}
+  mid:    {tag: MID,    wi_m_s: 3.5}
+  strong: {tag: STRONG, wi_m_s: 5.0}
+
+sequence:
+  dds_period_s: 0.5
+  loiter_radius_m: 40.0
+  thermal_airspeed_glide_m_s: 14.0
+  glide_airspeed_m_s: 14.0
+  start_altitude_tolerance_m: 8.0
+  observe_timeout_s: 600
+  forced_glide_timeout_s: 30
+  same_request_hold_s: 8.0
+  descent_timeout_s: 240
+  glide_gap_s: 1.5
+  admit_timeout_s: 20
+  second_thermal_s: 10.0
+  climb_timeout_s: 900
+  finish_timeout_s: 2400
+
+params:
+  RWTO_ROT_AIRSPD: 18.0
+  FW_AIRSPD_STALL: 8.0
+  FW_AIRSPD_MIN: 10.0
+  FW_AIRSPD_MAX: 20.0
+  FW_AIRSPD_TRIM: 15.0
+  FW_SOAR_V_MARG: 1.10
+  FW_SOAR_V_FAIL: 0.7
+  FW_SOAR_V_ENT: 0.0
+  FW_THERMAL_BANK: 30.0
+  FW_R_LIM: 50.0
+  FW_GLIDE_AIRSPD: 12.0
+  FW_GLIDE_RAMP_T: 2.0
+
+metrics:
+  thrust_signal: vehicle_thrust_setpoint.xyz[0]
+  thrust_threshold: 0.05
+  thrust_window_s: 2.0
+  max_gap_s: 1.0
+  status_max_age_s: 1.5
+
+campaign:
+  sitl_runs: 30
+  repetitions: 10
+  seeds: {1: 3101, 2: 3102, 3: 3103, 4: 3104, 5: 3105, 6: 3106, 7: 3107, 8: 3108, 9: 3109, 10: 3110}
+  order:
+    - {rep: 1, seed: 3101, strength: strong}
+    - {rep: 1, seed: 3101, strength: weak}
+    - {rep: 1, seed: 3101, strength: mid}
+    - {rep: 2, seed: 3102, strength: weak}
+    - {rep: 2, seed: 3102, strength: strong}
+    - {rep: 2, seed: 3102, strength: mid}
+    - {rep: 3, seed: 3103, strength: weak}
+    - {rep: 3, seed: 3103, strength: strong}
+    - {rep: 3, seed: 3103, strength: mid}
+    - {rep: 4, seed: 3104, strength: strong}
+    - {rep: 4, seed: 3104, strength: mid}
+    - {rep: 4, seed: 3104, strength: weak}
+    - {rep: 5, seed: 3105, strength: weak}
+    - {rep: 5, seed: 3105, strength: strong}
+    - {rep: 5, seed: 3105, strength: mid}
+    - {rep: 6, seed: 3106, strength: mid}
+    - {rep: 6, seed: 3106, strength: weak}
+    - {rep: 6, seed: 3106, strength: strong}
+    - {rep: 7, seed: 3107, strength: mid}
+    - {rep: 7, seed: 3107, strength: weak}
+    - {rep: 7, seed: 3107, strength: strong}
+    - {rep: 8, seed: 3108, strength: strong}
+    - {rep: 8, seed: 3108, strength: weak}
+    - {rep: 8, seed: 3108, strength: mid}
+    - {rep: 9, seed: 3109, strength: mid}
+    - {rep: 9, seed: 3109, strength: weak}
+    - {rep: 9, seed: 3109, strength: strong}
+    - {rep: 10, seed: 3110, strength: weak}
+    - {rep: 10, seed: 3110, strength: strong}
+    - {rep: 10, seed: 3110, strength: mid}

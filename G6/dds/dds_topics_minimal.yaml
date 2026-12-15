@@ -1,0 +1,11 @@
+publications:
+
+  - topic: /fmu/out/autosoaring_status
+    type: px4_msgs::msg::AutosoaringStatus
+
+subscriptions:
+
+  - topic: /fmu/in/autosoaring_control
+    type: px4_msgs::msg::AutosoaringControl
+
+subscriptions_multi:

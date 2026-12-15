@@ -1,0 +1,4 @@
+allen_plugin_fn_sha256: 81f29786fdc7318d9b5a73fca39212170b23a394b5c9daf3bc0beff98748b8a8
+n_points: 500
+seed: 42
+plugin_main: /home/radhouene/Pictures/PX4-Autopilot/Tools/simulation/gz/GZ_Plugins/liftdrag_advanced/main.cc
