@@ -1,0 +1,2 @@
+n_boot,sd_w_allen_min,sd_w_allen_p01,sd_w_allen_median,min_sd_threshold,n_below_threshold,slope_ci_all,slope_ci_conditioned
+10000,1.0719628722533876,1.095250315173949,1.1194318538176697,0.5,0,0.9829;0.9969,0.9829;0.9969

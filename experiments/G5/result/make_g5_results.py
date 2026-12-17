@@ -926,6 +926,7 @@ def write_runs_csv(runs: list[Run]):
 
 def med_iqr(vals):
     v = np.array([x for x in vals if x is not None], dtype=float)
+    v = v[np.isfinite(v)]
     if len(v) == 0:
         return None, None, None
     return float(np.median(v)), float(np.percentile(v, 25)), float(np.percentile(v, 75))

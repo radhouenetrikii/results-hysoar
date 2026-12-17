@@ -31,9 +31,11 @@ OUT = EXP / "result"
 FIG = OUT / "figures"
 THESIS_FIG = Path("/home/radhouene/Downloads/hysoar_v3/experiments_and_results/figures/g6")
 ARCHS = ("A1", "A2")
-REPS = tuple(sorted(
-    set.intersection(*({int(p.name[-2:]) for p in RUNS.glob(f"G6_SITL_{a}_RUN_??")} for a in ARCHS))
-))
+_REPS_BY_ARCH = {a: {int(p.name[-2:]) for p in RUNS.glob(f"G6_SITL_{a}_RUN_??")} for a in ARCHS}
+REPS = tuple(sorted(set.intersection(*_REPS_BY_ARCH.values())))
+_UNPAIRED = sorted(set.union(*_REPS_BY_ARCH.values()) - set(REPS))
+if _UNPAIRED:
+    print(f"WARNING: unpaired repetitions excluded: {_UNPAIRED}", file=sys.stderr)
 PHASES = ("glide", "thermal")
 ARCH_NAME = {"A1": "A1 Offboard", "A2": "A2 HySoar"}
 ARCH_COLOR = {"A1": "#1f77b4", "A2": "#d62728"}
@@ -80,6 +82,8 @@ def ulog_windows(u: ULog, events: list[dict]) -> dict:
     i1 = i0 + int(np.argmax(alt[i0:] <= a_end + 0.5))
     i2 = i1 + int(np.argmax(alt[i1:] >= a_th - 0.5))
     assert i0 < i1 < i2, (i0, i1, i2)
+    assert alt[i0] >= a_req - 0.5 and alt[i1] <= a_end + 0.5 and alt[i2] >= a_th - 0.5, "threshold not reached"
+    assert not np.any(alt[i0:i1] <= a_end + 0.5) and not np.any(alt[i1 + 1:i2] >= a_th - 0.5)
     return {"t": t, "alt": alt, "lp": lp, "glide": (t[i0], t[i1]), "thermal": (t[i1], t[i2])}
 
 

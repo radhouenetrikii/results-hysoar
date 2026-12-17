@@ -1,0 +1,9 @@
+utc,rep,strength,stage,code,exclusion
+2026-10-10T22:57:31+00:00,1,weak,run,3,safety_exit_before_ceiling
+2026-10-10T22:57:55+00:00,1,mid,run,120,-
+2026-10-11T04:44:44+00:00,2,weak,run,3,safety_exit_before_ceiling
+2026-10-11T07:56:03+00:00,6,weak,run,120,-
+2026-10-11T08:21:49+00:00,2,weak,run,120,-
+2026-10-11T09:35:27+00:00,4,weak,run,3,penultimate_not_reached
+2026-10-11T15:56:35+00:00,4,weak,run,120,-
+2026-10-11T17:28:03+00:00,7,weak,run,120,-

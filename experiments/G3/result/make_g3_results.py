@@ -50,8 +50,80 @@ plt.rcParams.update(
 )
 
 
+EXTRACTOR = G3 / "extract_g3_ulog.py"
+OPERATIONAL = {
+    "safety_exit_before_ceiling",
+    "safety_exit_after_ceiling",
+    "penultimate_not_reached",
+    "failsafe_activated",
+    "ceiling_not_reached",
+    "motor_on_forced_glide",
+    "same_request_reentry",
+    "below_hyst_not_seen",
+    "below_hyst_hold_incomplete",
+    "new_request_not_admitted",
+    "no_second_thermal_exit",
+}
+NON_EXCLUDING = {"estimator_fault"}
+_SELECTED: dict[tuple[str, int], Path] = {}
+
+
+def run_name(strength: str, rep: int) -> str:
+    return f"G3_SITL_{STRENGTH_TAG[strength]}_RUN_{rep:02d}"
+
+
+def status_complete(run: Path) -> bool:
+    path = run / "run_status.txt"
+    return path.is_file() and path.read_text(encoding="utf-8").startswith("COMPLETE")
+
+
+def started_utc(run: Path) -> str:
+    for line in (run / "metadata.yaml").read_text(encoding="utf-8").splitlines():
+        if line.startswith("started_utc:"):
+            return line.split(":", 1)[1].strip().strip("'\"")
+    return ""
+
+
+def reextracted_metrics(run: Path) -> Path:
+    out = OUT / "reextract" / run.name
+    path = out / "metrics.csv"
+    if not path.is_file():
+        out.mkdir(parents=True, exist_ok=True)
+        for name in ("metadata.yaml", "companion_events.csv"):
+            shutil.copy2(run / name, out / name)
+        subprocess.run(
+            [sys.executable, str(EXTRACTOR), "--ulog", str(ulog_file(run)), "--out-dir", str(out),
+             "--frozen", str(run / "g3_frozen.yaml")],
+            check=True, cwd=G3, stdout=subprocess.DEVNULL,
+        )
+    return path
+
+
+def read_verdict(run: Path) -> dict:
+    row = next(csv.DictReader(reextracted_metrics(run).open(encoding="utf-8")))
+    reasons = [x for x in (row.get("exclusion") or "").split(";") if x]
+    experimental = [x for x in reasons if x not in OPERATIONAL]
+    valid = all(x in NON_EXCLUDING for x in experimental)
+    row["estimator_fault"] = "estimator_fault" in reasons
+    row["valid"] = valid
+    row["success"] = valid and not any(x in OPERATIONAL for x in reasons)
+    row["source_dir"] = str(run.relative_to(RUNS))
+    row["started_utc"] = started_utc(run)
+    return row
+
+
+def launches(strength: str, rep: int) -> list[Path]:
+    name = run_name(strength, rep)
+    runs = [RUNS / name, *(RUNS / "_attempts").glob(f"{name}_*")]
+    return sorted((r for r in runs if (r / "metadata.yaml").is_file()), key=started_utc)
+
+
 def run_dir(strength: str, rep: int) -> Path:
-    return RUNS / f"G3_SITL_{STRENGTH_TAG[strength]}_RUN_{rep:02d}"
+    key = (strength, rep)
+    if key not in _SELECTED:
+        complete = [r for r in launches(strength, rep) if status_complete(r)]
+        _SELECTED[key] = next((r for r in complete if read_verdict(r)["valid"]), RUNS / run_name(strength, rep))
+    return _SELECTED[key]
 
 
 def fnum(x, default=None):
@@ -155,13 +227,13 @@ def topic(ulog: ULog, name: str) -> dict | None:
 
 
 def load_metrics(strength: str, rep: int) -> dict | None:
-    path = run_dir(strength, rep) / "metrics.csv"
-    if not path.is_file():
+    run = run_dir(strength, rep)
+    if not (run / "metadata.yaml").is_file():
         return None
-    row = next(csv.DictReader(path.open(encoding="utf-8")))
+    row = read_verdict(run)
     row["strength"] = strength
     row["rep"] = rep
-    row["id"] = row.get("id") or run_dir(strength, rep).name
+    row["id"] = row.get("id") or run.name
     for key in (
         "wi_m_s",
         "ceiling_m",
@@ -186,8 +258,6 @@ def load_metrics(strength: str, rep: int) -> dict | None:
         "mission_seq_delta",
     ):
         row[key] = fnum(row.get(key))
-    row["valid"] = truth(row.get("valid"))
-    row["success"] = truth(row.get("success"))
     row["ceiling_crossed"] = truth(row.get("ceiling_crossed"))
     row["motor_off_forced_glide"] = truth(row.get("motor_off_forced_glide"))
     row["same_request_held_below_hyst"] = truth(row.get("same_request_held_below_hyst"))
@@ -216,11 +286,14 @@ def write_csvs(rows: list[dict]) -> list[dict]:
     OUT.mkdir(parents=True, exist_ok=True)
     run_cols = [
         "id",
+        "source_dir",
+        "started_utc",
         "strength",
         "rep",
         "wi_m_s",
         "valid",
         "success",
+        "estimator_fault",
         "exclusion",
         "outcome",
         "ceiling_crossed",

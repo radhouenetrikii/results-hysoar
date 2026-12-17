@@ -1,0 +1,2 @@
+id,state,ramp,fw_glide_ramp_t_s,valid,exclusion,t_entry_s,entry_alt_m,entry_seq,t_floor_s,t_mode_s,t_thrust_s,t_recovery_s,altitude_min_m,floor_loss_m,v_min_m_s,pitch_max_deg,safety_exit_before_floor,seq_before,seq_after,nav_waypoints_advanced,seq_regressed,continuity,penultimate_reached,mode_changes,thrust_threshold,thrust_hold_s,recovery_window_s
+G4_SITL_EXIT_R2_RUN_03,exit_turn,R2,2.0,false,"requested_modes_[3]_expected_[3, 1];no_floor_crossing;safety_exit_before_floor",110.844,501.3802490234375,5,,,,,,,,,True,,66,0,False,False,True,1,0.05,0.5,10.0

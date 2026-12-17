@@ -1,0 +1,1 @@
+VALID reason=done glide_foreign_share_0.54;thermal_foreign_share_0.26

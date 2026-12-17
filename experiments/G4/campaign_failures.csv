@@ -1,0 +1,55 @@
+utc,rep,state,ramp,stage,code,exclusion
+2026-10-10T02:24:03+00:00,3,exit_turn,R2,run,3,requested_modes_[3]_expected_[3; 1];no_floor_crossing;safety_exit_before_floor
+2026-10-10T03:32:16+00:00,3,thermal_weak,R2,run,3,no_floor_crossing;safety_exit_before_floor
+2026-10-10T03:55:41+00:00,3,exit_turn,R1,run,3,requested_modes_[3]_expected_[3; 1];no_floor_crossing;safety_exit_before_floor
+2026-10-10T04:06:46+00:00,4,thermal_weak,R0,run,3,no_floor_crossing;safety_exit_before_floor
+2026-10-10T07:30:21+00:00,5,thermal_weak,R2,run,3,no_floor_crossing;safety_exit_before_floor
+2026-10-10T16:45:34+00:00,3,exit_turn,R1,run,3,requested_modes_[3]_expected_[3; 1];no_floor_crossing;safety_exit_before_floor
+2026-10-19T03:36:37+00:00,1,thermal_weak,R0,run,130,no_soaring_episode;fw_glide_ramp_t_2.0_expected_0.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-19T06:08:28+00:00,2,thermal_weak,R0,run,120,-
+2026-10-20T15:11:25+00:00,1,thermal_weak,R0,run,1,no_soaring_episode;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:13:58+00:00,1,thermal_weak,R2,run,1,no_soaring_episode;fw_glide_ramp_t_0.0_expected_2.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:16:30+00:00,1,thermal_weak,R1,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_1.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:19:03+00:00,1,exit_turn,R0,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_0.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:21:36+00:00,1,glide,R0,run,1,no_soaring_episode;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:24:09+00:00,1,exit_turn,R1,run,1,no_soaring_episode;fw_glide_ramp_t_0.0_expected_1.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:26:42+00:00,1,glide,R1,run,1,no_soaring_episode;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:29:15+00:00,1,glide,R2,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_2.0;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:31:48+00:00,1,exit_turn,R2,run,1,no_soaring_episode;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:34:20+00:00,2,glide,R1,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_1.0;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:36:53+00:00,2,thermal_weak,R0,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_0.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:39:26+00:00,2,glide,R0,run,1,no_soaring_episode;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:41:58+00:00,2,thermal_weak,R1,run,1,no_soaring_episode;fw_glide_ramp_t_0.0_expected_1.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:44:32+00:00,2,thermal_weak,R2,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_2.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:47:05+00:00,2,exit_turn,R1,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_1.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:49:38+00:00,2,exit_turn,R0,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_0.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:52:11+00:00,2,glide,R2,run,1,no_soaring_episode;fw_glide_ramp_t_0.0_expected_2.0;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:54:44+00:00,2,exit_turn,R2,run,1,no_soaring_episode;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:57:16+00:00,3,thermal_weak,R1,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_1.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T15:59:49+00:00,3,exit_turn,R2,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_2.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:02:21+00:00,3,exit_turn,R0,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_0.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:04:55+00:00,3,glide,R0,run,1,no_soaring_episode;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:07:27+00:00,3,thermal_weak,R0,run,1,no_soaring_episode;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:10:00+00:00,3,glide,R1,run,1,no_soaring_episode;fw_glide_ramp_t_0.0_expected_1.0;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:12:33+00:00,3,thermal_weak,R2,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_2.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:15:05+00:00,3,glide,R2,run,1,no_soaring_episode;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:17:39+00:00,3,exit_turn,R1,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_1.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:20:11+00:00,4,thermal_weak,R0,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_0.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:22:44+00:00,4,glide,R0,run,1,no_soaring_episode;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:25:16+00:00,4,glide,R2,run,1,no_soaring_episode;fw_glide_ramp_t_0.0_expected_2.0;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:27:49+00:00,4,exit_turn,R2,run,1,no_soaring_episode;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:30:23+00:00,4,exit_turn,R0,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_0.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:32:55+00:00,4,thermal_weak,R2,run,1,no_soaring_episode;fw_glide_ramp_t_0.0_expected_2.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:35:29+00:00,4,thermal_weak,R1,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_1.0;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:38:02+00:00,4,exit_turn,R1,run,1,no_soaring_episode;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:40:34+00:00,4,glide,R1,run,1,no_soaring_episode;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:43:07+00:00,5,thermal_weak,R1,run,1,no_soaring_episode;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:45:39+00:00,5,glide,R0,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_0.0;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:48:12+00:00,5,thermal_weak,R0,run,1,no_soaring_episode;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:50:45+00:00,5,exit_turn,R0,run,1,no_soaring_episode;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:53:18+00:00,5,glide,R2,run,1,no_soaring_episode;fw_glide_ramp_t_0.0_expected_2.0;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:55:50+00:00,5,thermal_weak,R2,run,1,no_soaring_episode;requested_modes_[]_expected_[3];no_floor_crossing;penultimate_not_reached
+2026-10-20T16:58:23+00:00,5,exit_turn,R1,run,1,no_soaring_episode;fw_glide_ramp_t_2.0_expected_1.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T17:00:57+00:00,5,glide,R1,run,1,no_soaring_episode;requested_modes_[]_expected_[1];no_floor_crossing;penultimate_not_reached
+2026-10-20T17:03:30+00:00,5,exit_turn,R2,run,1,no_soaring_episode;fw_glide_ramp_t_1.0_expected_2.0;requested_modes_[]_expected_[3; 1];no_floor_crossing;penultimate_not_reached
+2026-10-20T18:38:12+00:00,1,exit_turn,R0,run,120,-

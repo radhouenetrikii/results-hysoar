@@ -1,0 +1,2 @@
+id,architecture,fault,valid,t_detect,t_mode,t_thrust,t_mission,Vmin,alt_loss,roll_max,pitch_max,Vmin_obs,alt_loss_obs,roll_max_obs,pitch_max_obs,seq_before,seq_after,recovery,continuity,mission_done,path_objective_reached,abandoned,experiment_ended,mission_px4_finished,exclusion
+G5_SITL_A1_F1_RUN_T04,offboard,F1,true,1.108,1.108,1.184,,10.057,3.910,37.29,7.76,6.647,48.038,22.21,2.55,0,0,,,true,true,false,true,false,

@@ -1,0 +1,2 @@
+id,architecture,fault,valid,t_detect,t_mode,t_thrust,t_mission,Vmin,alt_loss,roll_max,pitch_max,Vmin_obs,alt_loss_obs,roll_max_obs,pitch_max_obs,seq_before,seq_after,recovery,continuity,mission_done,path_objective_reached,abandoned,experiment_ended,mission_px4_finished,exclusion
+G5_SITL_A2_F1_RUN_T03,hysoar,F1,true,2.028,2.028,2.188,0.000,11.672,3.454,51.03,16.36,11.202,66.176,44.52,6.58,7,8,,,true,true,false,true,false,
